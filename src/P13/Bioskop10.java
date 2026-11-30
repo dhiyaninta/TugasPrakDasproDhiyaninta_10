@@ -25,5 +25,5 @@ public class Bioskop10 {
             System.out.println("Penonton pada baris ke-" + (i + 1) + ": " + String.join(", ",penonton[i]));
         }
     }
-    S
+    
 }
