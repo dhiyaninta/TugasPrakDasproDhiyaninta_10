@@ -22,7 +22,6 @@ public class Tugas110 {
                 } while (nilai < 1 || nilai > 5);
                     survei[i][j] = nilai;
             }
-
         }
         System.out.println("\n=================================\n");
         for (int i = 0; i < jumlahresponden; i++) {
@@ -53,8 +52,7 @@ public class Tugas110 {
                 totKes += survei[i][j];
             }
             double rataSemua = (double) totKes/ totData;
-            System.out.println("Total nilai rata rata seluruhnya: " + rataSemua);
-            
+            System.out.println("Total nilai rata rata seluruhnya: " + rataSemua);   
         }
     }
 }
