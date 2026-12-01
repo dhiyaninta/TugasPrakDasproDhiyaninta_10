@@ -51,8 +51,8 @@ public class Tugas110 {
             for (int j = 0; j < survei[i].length; j++) {
                 totKes += survei[i][j];
             }
-            double rataSemua = (double) totKes/ totData;
-            System.out.println("Total nilai rata rata seluruhnya: " + rataSemua);   
         }
+         double rataSemua = (double) totKes/ totData;
+        System.out.println("Total nilai rata rata seluruhnya: " + rataSemua);   
     }
 }
