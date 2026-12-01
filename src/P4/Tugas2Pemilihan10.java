@@ -14,5 +14,4 @@ public class Tugas2Pemilihan10 {
             System.out.println("KRS Valid");
         }
     }
-    
 }
