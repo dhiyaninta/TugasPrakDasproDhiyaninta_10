@@ -13,6 +13,11 @@ public class Kafe10 {
        boolean isMember = Member.equalsIgnoreCase("y");
        System.out.print("Masukkan jam kunjung (0-24): ");
        int jamKunjung = input.nextInt();
+       System.out.print("Masukkan jumlah item: ");
+       int item = input.nextInt();
+
+       int totBayar = hitungTotalHarga10(item, item);
+       System.out.println("Total harga pesanan: Rp " + totBayar);
 
        menu(nama, isMember, jamKunjung);
     }
