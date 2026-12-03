@@ -10,6 +10,6 @@ public class PengunjungKafe10 {
     public static void main(String[] args) {
         daftarPengunjung("Ali", "Budi", "Citra");
         daftarPengunjung("Andi");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
+        daftarPengunjung("Doni", "Eti", "Fahmi", "GalihS");
     }
 }
