@@ -6,16 +6,33 @@ public class Kafe10 {
     public static void main(String[] args) {
        Scanner input = new Scanner(System.in);
 
-       String nama = "Andi";
-       ubahNama(nama);
-       System.out.println("Di main: " + nama);
-      
+       System.out.print("Masukkan nama pelanggan: ");
+       String nama = input.nextLine();
+       System.out.print("Apakah anda member(y/n): ");
+       String Member = input.nextLine();
+       boolean isMember = Member.equalsIgnoreCase("y");
+       System.out.print("Masukkan jam kunjung (0-24): ");
+       int jamKunjung = input.nextInt();
+       System.out.print("Masukkan jumlah item: ");
+       int item = input.nextInt();
+       System.out.print("Masukkan menu: ");
+       int pilMenu = input.nextInt();
+
+       int totBayar = hitungTotalHarga10(pilMenu, item);
+       System.out.println("Total harga pesanan: Rp " + totBayar);
+
+       menu(nama, isMember, jamKunjung);
     }
-    public static void menu(String namaPelanggan, boolean  isMember){
+    public static void menu(String namaPelanggan, boolean  isMember, int jamKunjung){
        System.out.println("Selamat Datang, " + namaPelanggan);
         if(isMember){
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian");
+        } else if(jamKunjung >=14 && jamKunjung <= 16){
+            System.out.println("Happy hour! Diskon 20% untuk semua minuman");
+        } else{
+
         }
+
         System.out.println("===== MENU RESTO KAFE =====");   
         System.out.println("1. Kopi Hitam - Rp 15.000");
         System.out.println("2. Cappucino - Rp 20.000");
@@ -26,8 +43,11 @@ public class Kafe10 {
         System.out.println("===========================");
         System.out.println("Silahkan pilih menu yang Anda inginkan");
     }
-    public static void ubahNama(String nama){
-        nama = "Tamu";
-        System.out.println("Di dalam fungsi: " + nama);
+    public static int hitungTotalHarga10(int pilihMenu, int banyakItem){
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTot = hargaItems[pilihMenu - 1] * banyakItem;
+        return hargaTot;
     }
+    
 }
