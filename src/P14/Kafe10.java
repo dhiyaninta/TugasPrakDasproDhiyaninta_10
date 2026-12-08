@@ -42,9 +42,19 @@ public class Kafe10 {
         if(!Lanjut.equalsIgnoreCase("y")){
             break;
         }
+
 }
-System.out.println("Total seluruhnya: Rp " + totSel);
+    System.out.print("Masukkan kode promo: ");
+    String kodePro = input.next();
+
+    double besarDis = hitungDiskon(totSel, kodePro, isMember);
+    double totAKhir = totSel - besarDis;
+    System.out.println("Total seluruhnya: Rp " + totSel);
+    System.out.println("Besar diskon  : Rp " + besarDis);
+    System.out.println("Total bayar   : Rp " + totAKhir);
+
     }
+    
     public static void menu(String namaPelanggan, boolean  isMember, int jamKunjung){
        System.out.println("Selamat Datang, " + namaPelanggan);
         if(isMember){
@@ -70,5 +80,22 @@ System.out.println("Total seluruhnya: Rp " + totSel);
 
         int hargaTot = hargaItems[pilihMenu - 1] * banyakItem;
         return hargaTot;
+    }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember){
+        int diskonPromo = 0;
+        if(kodePromo.equals("DISKON50")){
+            diskonPromo = (total * 50)/100;
+        } else if(kodePromo.equals("DISKON30")){
+            diskonPromo = (total * 30) / 100;
+        } else{
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = 0;
+        if(isMember){
+            diskonMember = (total * 10)/ 100;
+        }
+        return diskonPromo + diskonMember;
+    
     }
 }
