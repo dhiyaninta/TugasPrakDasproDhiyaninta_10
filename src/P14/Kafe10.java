@@ -20,7 +20,10 @@ public class Kafe10 {
 
         System.out.print("Masukkan menu: ");
         int pilMenu = input.nextInt();
-       
+        if (pilMenu < 1 || pilMenu > 6){
+            System.out.println("Menu tida tersedia, input ulang");
+            continue;
+        }
         System.out.print("Masukkan jumlah item: ");
         int item = input.nextInt();
         if ( item < 1){
@@ -39,9 +42,8 @@ public class Kafe10 {
         if(!Lanjut.equalsIgnoreCase("y")){
             break;
         }
-
-        System.out.println("Total seluruhnya: Rp " + totSel);
 }
+System.out.println("Total seluruhnya: Rp " + totSel);
     }
     public static void menu(String namaPelanggan, boolean  isMember, int jamKunjung){
        System.out.println("Selamat Datang, " + namaPelanggan);
