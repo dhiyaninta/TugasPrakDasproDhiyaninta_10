@@ -1,27 +1,47 @@
 package P14;
 
 import java.util.Scanner;
-
 public class Kafe10 {
     public static void main(String[] args) {
        Scanner input = new Scanner(System.in);
+       int totSel = 0;
 
-       System.out.print("Masukkan nama pelanggan: ");
-       String nama = input.nextLine();
-       System.out.print("Apakah anda member(y/n): ");
-       String Member = input.nextLine();
-       boolean isMember = Member.equalsIgnoreCase("y");
-       System.out.print("Masukkan jam kunjung (0-24): ");
-       int jamKunjung = input.nextInt();
-       System.out.print("Masukkan jumlah item: ");
-       int item = input.nextInt();
-       System.out.print("Masukkan menu: ");
-       int pilMenu = input.nextInt();
+        System.out.print("Masukkan nama pelanggan: ");
+        String nama = input.nextLine();
+        System.out.print("Apakah anda member(y/n): ");
+        String Member = input.nextLine();
+        boolean isMember = Member.equalsIgnoreCase("y");
+        System.out.print("Masukkan jam kunjung (0-24): ");
+        int jamKunjung = input.nextInt();
 
-       int totBayar = hitungTotalHarga10(pilMenu, item);
-       System.out.println("Total harga pesanan: Rp " + totBayar);
+        menu(nama, isMember, jamKunjung);
 
-       menu(nama, isMember, jamKunjung);
+       while(true){
+
+        System.out.print("Masukkan menu: ");
+        int pilMenu = input.nextInt();
+       
+        System.out.print("Masukkan jumlah item: ");
+        int item = input.nextInt();
+        if ( item < 1){
+            System.out.println("Jumlah item tidak valid");
+            break;
+        }
+       
+        int totBayar = hitungTotalHarga10(pilMenu, item);
+        totSel += totBayar;
+        System.out.println("Total harga pesanan: Rp " + totBayar);
+ 
+        System.out.print("Apakah ada pesnan lain? (y/n): ");
+        String Lanjut = input.next();
+
+
+        if(!Lanjut.equalsIgnoreCase("y")){
+            break;
+        }
+
+        System.out.println("Total seluruhnya: Rp " + totSel);
+}
     }
     public static void menu(String namaPelanggan, boolean  isMember, int jamKunjung){
        System.out.println("Selamat Datang, " + namaPelanggan);
@@ -49,5 +69,4 @@ public class Kafe10 {
         int hargaTot = hargaItems[pilihMenu - 1] * banyakItem;
         return hargaTot;
     }
-    
 }
