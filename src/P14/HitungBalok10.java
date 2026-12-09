@@ -15,10 +15,25 @@ public class HitungBalok10 {
 
         System.out.print("Masukkan tinggi: ");
         t = input.nextInt();
-        L = p * l;
-        System.out.println("Luas persegi panjang adalah: " + L);
-        vol = p * l * t;
-        System.out.println("Volume balok adalah: " + vol);
+        L = hitungLuas(p, l);
+        int LuPer = hitungLuasPermukaanBalok(p, l, t);
+        vol = hitungVolume(t, p, l);
 
+        System.out.println("Luas: " + L);
+        System.out.println("Luas Permukaan: " + LuPer);
+        System.out.println("Volume: " + vol);       
+
+        input.close();
+
+    }
+    static int hitungLuas (int p, int l){
+        return p * l;
+    }
+    static  int hitungLuasPermukaanBalok(int p, int l, int t){
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+    static int hitungVolume(int tinggi, int a, int b){
+        int volume = hitungLuas(a, b) *tinggi;
+        return volume;
     }
 }
