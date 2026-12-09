@@ -20,15 +20,5 @@ public class HitungBalok10 {
         vol = p * l * t;
         System.out.println("Volume balok adalah: " + vol);
 
-        input.close();
-
-    }
-    static int hitungLuas (int pjg, int lb){
-        int luas = pjg * lb;
-        return luas;
-    }
-    static int hitungVolume(int tinggi, int a, int b){
-        int volume = hitungLuas(a, b) *tinggi;
-        return volume;
     }
 }
